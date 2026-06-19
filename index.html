@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Security Labs - Standalone Gamified Lab Safety Mission</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Inter & Space Grotesk Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Simple interactive animations */
+    .bounce-subtle {
+      animation: bounceSubtle 2s infinite;
+    }
+    @keyframes bounceSubtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    /* Direct simulation of print layout hiding decorative components */
+    @media print {
+      body {
+        background-color: white !important;
+        padding: 0 !important;
+      }
+      .print\:hidden {
+        display: none !important;
+      }
+      .print\:border-teal-900 {
+        border-color: #115e59 !important;
+        border-width: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col justify-between py-6 px-4 md:px-8 select-none">
+
+  <!-- ================= HEADER SECTION ================= -->
+  <header class="max-w-4xl w-full mx-auto space-y-4 mb-2 print:hidden">
+    <div class="flex items-center justify-between">
+      <!-- Logo Brand -->
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white font-extrabold shadow-md border border-slate-700">
+          ⚡
+        </div>
+        <div>
+          <h2 class="text-sm font-black text-slate-800 tracking-tight leading-none uppercase font-display">
+            AURA SECURITY LABS
+          </h2>
+          <span class="text-[10px] text-slate-400 font-bold tracking-widest uppercase block mt-0.5">
+            TRAINING FACILITY
+          </span>
+        </div>
+      </div>
+
+      <!-- Agent Profile Capsule -->
+      <div id="agent-profile-badge" class="hidden flex items-center gap-2 bg-white border-2 border-slate-200 rounded-full px-3 py-1 shadow-sm">
+        <span id="badge-emoji" class="text-xl">👾</span>
+        <div class="text-left hidden sm:block">
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-none">AGENT</span>
+          <span id="badge-name" class="text-xs font-extrabold text-slate-700 leading-none">QUARK MASTER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline Progress Bar Wrapper (Fills as steps update) -->
+    <div id="progress-container" class="hidden bg-white rounded-2xl border-2 border-slate-200 p-3 shadow-sm space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700 uppercase font-display">
+          🎓 MISSION TIMELINE PROGRESS
+        </div>
+        <span id="progress-text" class="text-[10px] font-black text-slate-500 uppercase">
+          12% Transmitted
+        </span>
+      </div>
+
+      <div class="relative">
+        <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 12.5%;"></div>
+        </div>
+
+        <!-- Segment labels -->
+        <div class="hidden sm:flex justify-between items-center mt-2.5 px-1 bg-slate-50 border border-slate-150 p-2 rounded-xl">
+          <div id="node-prep" class="flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-slate-400">
+            <span>1. Prep Zone</span>
+          </div>
+          <div id="node-symbols" class="flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-slate-400">
+            <span>2. Symbols</span>
+          </div>
+          <div id="node-protocols" class="flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-slate-400">
+            <span>3. Protocols</span>
+          </div>
+          <div id="node-incident" class="flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-slate-400">
+            <span>4. Incident</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ACTIVE GAMESTAGE STATIONS ================= -->
+  <main class="max-w-4xl w-full mx-auto my-auto py-4 flex-1">
+    
+    <!-- 1. COVER / START PAGE VIEW -->
+    <section id="step-cover" class="block max-w-2xl mx-auto space-y-8">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 bg-amber-500/10 border-2 border-amber-500 text-amber-700 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wider uppercase mb-4 bounce-subtle">
+          🚀 High Aura Mission Loaded
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-none font-display">
+          LAB SAFETY <br>
+          <span class="bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent">
+            TRAINING MISSION
+          </span>
+        </h1>
+        <p class="text-slate-500 mt-2 text-sm max-w-md mx-auto">
+          Skip the dried up, dusty paper contracts. Clear this virtual simulation, unlock the secret keys, and sign your official <span class="font-bold text-teal-600 font-display">Safe Scientist Credentials (W Rizz)</span>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border-3 border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-4 text-white text-center flex items-center justify-center gap-2">
+          <span class="font-bold text-xs uppercase tracking-widest text-emerald-400 font-display">AUTHORIZED CADET SIGN-IN</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+              🧪 Enter Your Science Agent Codename:
+            </label>
+            <input
+              type="text"
+              id="input-username"
+              placeholder="e.g., Slime Master, Quark Queen, AstroBeaker..."
+              maxlength="20"
+              class="w-full px-4 py-3 rounded-2xl border-3 border-slate-200 focus:outline-none focus:border-teal-500 font-semibold text-slate-800 placeholder-slate-400 transition-all text-sm"
+            >
+            <p id="cover-name-error" class="hidden text-xs text-rose-500 mt-1 font-semibold">
+              ⚠️ Yo! We need your name to generate your customizable digital certificate!
+            </p>
+          </div>
+
+          <!-- Avatar Grid -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+              👽 Choose Your Science Avatar Holo-Badge:
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button onclick="selectAvatar('cosmic_beast', '👾', 'Spacetime Gamer')" type="button" id="av-cosmic_beast" class="avatar-opt p-3 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-slate-100 flex flex-col items-center gap-1.5 transition-all text-center">
+                <span class="text-3xl">👾</span>
+                <span class="text-[10px] font-bold text-slate-700">Spacetime Gamer</span>
+              </button>
+              <button onclick="selectAvatar('chem_cat', '🐱‍👓', 'Aura Professor Cat')" type="button" id="av-chem_cat" class="avatar-opt p-3 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-slate-100 flex flex-col items-center gap-1.5 transition-all text-center">
+                <span class="text-3xl">🐱‍👓</span>
+                <span class="text-[10px] font-bold text-slate-700">Aura Cat</span>
+              </button>
+              <button onclick="selectAvatar('super_brain', '🧠', 'Big Brain Scientist')" type="button" id="av-super_brain" class="avatar-opt p-3 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-slate-100 flex flex-col items-center gap-1.5 transition-all text-center">
+                <span class="text-3xl">🧠</span>
+                <span class="text-[10px] font-bold text-slate-700">Big Brain</span>
+              </button>
+              <button onclick="selectAvatar('slime_buddy', '🧪', 'Green Slime Dude')" type="button" id="av-slime_buddy" class="avatar-opt p-3 rounded-2xl border-3 border-slate-100 bg-slate-50 hover:bg-slate-100 flex flex-col items-center gap-1.5 transition-all text-center">
+                <span class="text-3xl">🧪</span>
+                <span class="text-[10px] font-bold text-slate-700">Slime Dude</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sacred Pledge Contract -->
+          <div class="bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-4 space-y-3">
+            <h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest flex items-center gap-1.5 font-display">
+              ☣️ THE SACRED SCIENCE CONTRACT:
+            </h3>
+            <ul class="text-xs text-slate-600 space-y-2 list-none">
+              <li class="flex items-start gap-1.5">
+                <span class="text-emerald-500 font-bold">✓</span> I promise never to eat, drink, or chew gum near any lab experiments.
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="text-emerald-500 font-bold">✓</span> I pledge to wear safe protective goggles over my eyes during physical reactions.
+              </li>
+              <li class="flex items-start gap-1.5">
+                <span class="text-emerald-500 font-bold">✓</span> I will immediately report ALL accidents (including tiny details) directly to my teacher.
+              </li>
+            </ul>
+
+            <label class="flex items-center gap-2.5 pt-2 border-t border-slate-200 mt-2 cursor-pointer">
+              <input id="input-pledge" type="checkbox" class="w-4 h-4 text-emerald-600 border-2 border-slate-300 rounded focus:ring-0">
+              <span class="text-xs font-black text-slate-800 hover:text-emerald-600">
+                I agree to stick to these safety protocols! (Double Aura Activation)
+              </span>
+            </label>
+          </div>
+
+          <button onclick="startMission()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-heavy font-display font-bold py-4 px-6 rounded-2xl shadow-lg transition-all transform active:scale-95 text-center flex items-center justify-center gap-2 text-base">
+            START TRAINING MISSION! 🚀
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MODULE 1: PREP ZONE VIEW -->
+    <section id="step-prep" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-emerald-500 text-xs font-extrabold uppercase tracking-widest bg-emerald-50 px-2.5 py-1 rounded-full font-display">
+            MODULE 1: THE PREP ZONE
+          </span>
+          <h2 class="text-2xl font-black text-slate-800 tracking-tight mt-1 font-display">
+            Clear the Cluttered Lab Desk! 🧹
+          </h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <span class="text-slate-500 font-bold text-xs uppercase block">ITEMS LEFT</span>
+          <span id="prep-item-counter" class="text-sm font-black text-slate-800">5 / 5 Unclassified</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+        💡 <b>How to clean the workspace:</b> Click any cluttered element on the left shelf to select it, then click the correct rightful home station on the right to store it! Unsafe layouts will trigger warning shields instantly.
+      </p>
+
+      <!-- Drag & Classify Game Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Workbench Left Column -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="bg-slate-100 rounded-2xl border-3 border-dashed border-slate-300 p-4 min-h-[300px] flex flex-col justify-between relative">
+            <span class="absolute top-2 right-2 text-[9px] text-slate-400 font-bold uppercase tracking-wider">⚠️ MESSY TABLE ZONE</span>
+            
+            <div id="cluttered-items-list" class="grid grid-cols-2 gap-2.5 my-auto z-10 py-2">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Details focus card -->
+            <div id="cluttered-focus-card" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3 mt-2">
+              <span class="text-[9px] font-bold text-amber-800 uppercase tracking-widest block">ACTIVE CLASSIFY INTENT</span>
+              <p id="focus-item-name" class="text-xs font-bold text-slate-800">🛡️ Loaded</p>
+              <p id="focus-item-desc" class="text-[10px] text-slate-500 mt-0.5 leading-snug">Item description goes here.</p>
+              <span class="text-[9px] font-extrabold text-amber-600 uppercase block mt-1 animate-pulse">👉 Select correct home zone on the right!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Designated Storage Stations Right Column -->
+        <div class="lg:col-span-7 space-y-3">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block pl-1">🎯 DESIGNATED STATIONS</span>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div onclick="placeItemIntoZone('ppe_rack')" class="station-zone p-4 rounded-2xl border-3 bg-blue-50 border-blue-300 text-blue-700 hover:bg-blue-100/50 cursor-pointer min-h-[120px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-3xl">🥽</span>
+                  <span id="badge-ppe_rack" class="bg-white/80 text-[9px] font-black text-slate-700 px-2 py-0.5 rounded-full border">0 Loaded</span>
+                </div>
+                <h3 class="font-bold text-slate-900 text-xs tracking-tight mt-2">PPE Safety Station</h3>
+                <p class="text-[9px] text-slate-500 leading-snug mt-0.5 font-medium">Wear goggles and protection here first.</p>
+              </div>
+              <div id="loaded-ppe_rack" class="mt-2 flex flex-wrap gap-1 text-[9px]"></div>
+            </div>
+
+            <div onclick="placeItemIntoZone('chemical_cabinet')" class="station-zone p-4 rounded-2xl border-3 bg-amber-55 border-amber-300 text-amber-800 hover:bg-amber-100/50 cursor-pointer min-h-[120px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-3xl">☣️</span>
+                  <span id="badge-chemical_cabinet" class="bg-white/80 text-[9px] font-black text-slate-700 px-2 py-0.5 rounded-full border">0 Loaded</span>
+                </div>
+                <h3 class="font-bold text-slate-900 text-xs tracking-tight mt-2 font-display">Eco-Chemical Storage</h3>
+                <p class="text-[9px] text-slate-500 leading-snug mt-0.5 font-medium">Locked containments for acidic substances.</p>
+              </div>
+              <div id="loaded-chemical_cabinet" class="mt-2 flex flex-wrap gap-1 text-[9px]"></div>
+            </div>
+
+            <div onclick="placeItemIntoZone('trash_and_disposal')" class="station-zone p-4 rounded-2xl border-3 bg-rose-50 border-rose-300 text-rose-700 hover:bg-rose-100/50 cursor-pointer min-h-[120px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-3xl">🗑️</span>
+                  <span id="badge-trash_and_disposal" class="bg-white/80 text-[9px] font-black text-slate-700 px-2 py-0.5 rounded-full border">0 Loaded</span>
+                </div>
+                <h3 class="font-bold text-slate-900 text-xs tracking-tight mt-2">Safe Disposal Bins</h3>
+                <p class="text-[9px] text-slate-500 leading-snug mt-0.5 font-medium">To throw clean garbage/snack packs.</p>
+              </div>
+              <div id="loaded-trash_and_disposal" class="mt-2 flex flex-wrap gap-1 text-[9px]"></div>
+            </div>
+
+            <div onclick="placeItemIntoZone('equipment_shelf')" class="station-zone p-4 rounded-2xl border-3 bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100/50 cursor-pointer min-h-[120px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-3xl">🧪</span>
+                  <span id="badge-equipment_shelf" class="bg-white/80 text-[9px] font-black text-slate-700 px-2 py-0.5 rounded-full border">0 Loaded</span>
+                </div>
+                <h3 class="font-bold text-slate-900 text-xs tracking-tight mt-2">Equipment Shelf</h3>
+                <p class="text-[9px] text-slate-500 leading-snug mt-0.5 font-medium">Safe placeholders for dry glass units.</p>
+              </div>
+              <div id="loaded-equipment_shelf" class="mt-2 flex flex-wrap gap-1 text-[9px]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success step footer trigger -->
+      <div id="prep-success-element" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-emerald-800 text-sm flex items-center gap-1">
+            ✨ MISSION 1 COMPLETED (+25XP)
+          </h3>
+          <p class="text-xs text-emerald-600 font-semibold mt-0.5">
+            Terrific clean-up action! The workstation is hazardous free. No sandwich or soda cans left behind.
+          </p>
+        </div>
+        <button onclick="advanceToStep('SYMBOL_DECODER')" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black py-2.5 px-6 rounded-xl text-xs tracking-wider uppercase shadow active:scale-95 transition-all">
+          NEXT MODULE ▸
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MODULE 2: SYMBOL DECODER VIEW -->
+    <section id="step-decoder" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-amber-500 text-xs font-extrabold uppercase tracking-widest bg-amber-50 px-2.5 py-1 rounded-full font-display">
+            MODULE 2: SYMBOL DECODER
+          </span>
+          <h2 class="text-2xl font-black text-slate-800 tracking-tight mt-1 font-display">
+            Hazard Card Matching Game 🃏
+          </h2>
+        </div>
+        <div className="text-left sm:text-right">
+          <span class="text-slate-500 font-bold text-xs uppercase block">CARDS TARGETED</span>
+          <span id="decoder-tracker" class="text-sm font-black text-slate-800">0 / 5 Linked Pairs</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+        💡 <b>How to crack the code:</b> Link matching modules. Choose a <b class="text-amber-600">Hazard Badge</b> card, then tap its respective <b class="text-teal-600">Description Card</b> to bind them! Unsafe links provide error diagnostics instantly.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Playable Card Area -->
+        <div class="md:col-span-8 space-y-3">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block pl-1">🧩 THE SCRABBLED DECKS</span>
+          <div id="decoder-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Rendered in JS -->
+          </div>
+        </div>
+
+        <!-- Analyzer Screen (Right) -->
+        <div class="md:col-span-4">
+          <div class="bg-slate-900 text-white rounded-2xl border-3 border-slate-800 shadow-xl p-4 h-full flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-400 mb-3 uppercase tracking-wider font-display">
+                🛰️ DECODER SCANNER FEED
+              </div>
+              <div id="decoder-feedback-box" class="text-center py-8 text-slate-400 text-xs font-semibold leading-relaxed">
+                Connect a hazard badge and its description to trigger detailed laboratory telemetry feedback right here.
+              </div>
+            </div>
+
+            <!-- Active focus placeholder -->
+            <div id="decoder-intent-box" class="hidden bg-slate-800 p-3 rounded-xl border border-amber-500/30 text-center animate-pulse">
+              <p class="text-[10px] text-amber-300 font-bold uppercase">ACTIVE INTENT</p>
+              <div id="decoder-selected-value" class="text-xs font-black mt-1 text-white">🥽 Flame Protection</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Completed Panel -->
+      <div id="decoder-success-element" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-emerald-800 text-sm flex items-center gap-1">
+            ✨ MISSION 2 COMPLETED (+25XP)
+          </h3>
+          <p class="text-xs text-emerald-600 font-semibold mt-0.5">
+            Superb observation, Cadet! All hazardous science decals are completely decoded.
+          </p>
+        </div>
+        <button onclick="advanceToStep('PROTOCOL_MASTER')" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black py-2.5 px-6 rounded-xl text-xs tracking-wider uppercase shadow active:scale-95 transition-all">
+          NEXT MODULE ▸
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MODULE 3: PROTOCOL MASTER VIEW -->
+    <section id="step-protocols" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-cyan-500 text-xs font-extrabold uppercase tracking-widest bg-cyan-50 px-2.5 py-1 rounded-full font-display">
+            MODULE 3: PROTOCOL MASTER
+          </span>
+          <h2 class="text-2xl font-black text-slate-800 tracking-tight mt-1 font-display">
+            Locate the Extreme Lab Mistake! 🔍🧪
+          </h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <span class="text-slate-500 font-bold text-xs uppercase block">EXPERIMENT SECURITY</span>
+          <span id="protocol-security-status" class="text-sm font-black text-slate-800">Unsafe Drift Detected</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+        🚨 <b>Mission Task:</b> A rookie cadet drafted a set of experiment workflows, but they inserted <b class="text-rose-500 font-bold">one highly explosive/hazardous mistake</b>! Read through the process, click on the erroneous step, and choose the correct patch solution.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Steps List (Left) -->
+        <div class="md:col-span-7 space-y-2.5">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block pl-1">📋 CADET HEAT SCRIPT</span>
+          <div id="protocol-steps-list" class="space-y-2">
+            <!-- Loaded by JS -->
+          </div>
+        </div>
+
+        <!-- Patch Console Output (Right) -->
+        <div class="md:col-span-5">
+          <div class="bg-slate-900 text-white rounded-2xl border-3 border-slate-800 shadow-xl p-4 h-full flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-bold text-cyan-400 mb-3 uppercase tracking-wider font-display">
+                🛠️ PATCH COOP FEEDBACK
+              </div>
+              <div id="protocol-help-feed" class="text-xs text-slate-400 font-semibold leading-relaxed bg-slate-850 p-2 rounded-xl">
+                Scan the list on the left. Click on the sequence containing the dangerous action!
+              </div>
+
+              <!-- Options Grid if Correct Step is Locked -->
+              <div id="protocol-options-wrapper" class="hidden space-y-3 mt-4">
+                <div class="p-2.5 bg-orange-500/10 border-2 border-orange-500 text-orange-200 rounded-xl text-center">
+                  <h4 class="font-black text-xs">⚠️ UNSAFE VECTOR TRAPPED!</h4>
+                  <p class="text-[10px] font-semibold mt-0.5">How do you sanitize/rephrase this step safely?</p>
+                </div>
+                <div id="protocol-patch-options" class="space-y-2">
+                  <!-- Loaded dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completeness Trigger -->
+      <div id="protocol-success-element" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-emerald-800 text-sm flex items-center gap-1">
+            ✨ MISSION 3 COMPLETED (+25XP)
+          </h3>
+          <p class="text-xs text-emerald-600 font-semibold mt-0.5">
+            Great diagnostics! You identified heat hazards and safe test tube positioning vectors.
+          </p>
+        </div>
+        <button onclick="advanceToStep('INCIDENT_RESPONSE')" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black py-2.5 px-6 rounded-xl text-xs tracking-wider uppercase shadow active:scale-95 transition-all">
+          NEXT MODULE ▸
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. MODULE 4: INCIDENT RESPONSE VIEW -->
+    <section id="step-incident" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-rose-500 text-xs font-extrabold uppercase tracking-widest bg-rose-50 px-2.5 py-1 rounded-full animate-pulse font-display">
+            🚨 MODULE 4: INCIDENT RESPONSE
+          </span>
+          <h2 class="text-2xl font-black text-slate-800 tracking-tight mt-1 font-display">
+            Choose-Your-Own-Adventure Simulator 🎮
+          </h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <span class="text-slate-500 font-bold text-xs uppercase block">STAGE STEP</span>
+          <span id="incident-progress-text" class="text-sm font-black text-slate-800">Scenario 1 / 3</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 font-medium bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed">
+        🔥 <b>How to survive:</b> A split-second laboratory threat has occurred! Review the crisis, and select the safest response procedure. Unsafe choices will lock emergency parameters instantly.
+      </p>
+
+      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-3xl border-3 border-slate-200 shadow-md p-6 space-y-6">
+        <div class="flex items-start gap-4">
+          <div id="incident-emoji" class="w-16 h-16 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-4xl shrink-0 select-none shadow-sm bounce-subtle">
+            🧪
+          </div>
+          <div class="space-y-1">
+            <span class="text-[9px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase">
+              ACTIVE HAZARD INCIDENT
+            </span>
+            <h3 id="incident-title" class="text-base font-black text-slate-800 leading-tight">The Rainbow Spill</h3>
+            <p id="incident-desc" class="text-xs text-slate-500 leading-relaxed">You successfully knocked over a bubbly blue chemical. What is your reaction?</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest block">🤔 CHOOSE YOUR COMMAND PROTOCOL ORDER:</span>
+          <div id="incident-options-list" class="grid grid-cols-1 gap-2.5">
+            <!-- Dynamically loaded -->
+          </div>
+        </div>
+
+        <!-- Success/Proceed option panel (Triggers on Correct Choice) -->
+        <div id="incident-success-panel" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+          <div class="font-extrabold text-emerald-800 text-xs">✅ INCIDENT RESOLUTION ACCEPTED!</div>
+          <p id="incident-success-msg" class="text-xs text-emerald-700 leading-relaxed font-semibold">Excellent action. Reporting to teachers keeps the zone safe!</p>
+          <button id="btn-incident-advance" onclick="advanceIncident()" class="mt-2 bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 px-5 rounded-xl text-xs tracking-wider uppercase transition-all shadow">
+            NEXT ADVENTURE PATH ▸
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRINTABLE LAB CERTIFICATE DETAIL VIEW -->
+    <section id="step-certification" class="hidden space-y-8">
+      <div class="text-center space-y-2 print:hidden">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/10 border-2 border-emerald-500 text-emerald-700 rounded-full px-4 py-1 text-xs font-black tracking-wider uppercase font-display">
+          🏅 +1000 Aura Safety Score Unlocked
+        </div>
+        <h1 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-none font-display">
+          MISSION COMPLETED, CADET! 🎉
+        </h1>
+        <p class="text-slate-500 max-w-sm mx-auto text-xs font-semibold">
+          You passed the lab simulator and unlocked your custom certificate. Sign your name down below to authorize it!
+        </p>
+      </div>
+
+      <!-- Printable Certificate Box (Styled with premium off-white margins) -->
+      <div class="relative bg-[#faf7f2] rounded-3xl border-8 border-double border-teal-800 p-6 md:p-10 shadow-2xl overflow-hidden max-w-3xl mx-auto print:border-teal-900 print:shadow-none">
+        
+        <!-- Ornaments -->
+        <div class="absolute top-3 left-3 text-teal-800/15 text-3xl">🧪</div>
+        <div class="absolute top-3 right-3 text-teal-800/15 text-3xl">🧠</div>
+        <div class="absolute bottom-3 left-3 text-teal-800/15 text-3xl">🥽</div>
+        <div class="absolute bottom-3 right-3 text-teal-800/15 text-3xl">🔥</div>
+
+        <div class="border-2 border-slate-300 rounded-2xl p-6 md:p-8 space-y-6 text-center relative">
+          <div class="flex flex-col items-center space-y-1.5">
+            <span class="text-4xl">🏅</span>
+            <span class="text-[9px] md:text-xs font-black tracking-widest text-teal-800 uppercase font-display">
+              UNIVERSAL ACADEMY OF SCIENCE & ENERGY
+            </span>
+          </div>
+
+          <div class="space-y-1">
+            <h2 class="text-3xl md:text-4xl font-serif font-black tracking-wide text-slate-900 italic font-display">
+              Lab Safety Certification
+            </h2>
+            <p class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">
+              THIS AWARD CONFIRMS THAT INTEGRATED CADET
+            </p>
+          </div>
+
+          <div class="py-2 inline-block border-b-3 border-dashed border-teal-800 px-6 min-w-[200px] md:min-w-[300px]">
+            <span id="cert-user-name" class="text-2xl md:text-3xl font-extrabold text-slate-800 font-display">
+              👾 QUARK MASTER 👾
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
+            Has successfully survived the rigorous four-part <b class="text-slate-800">Lab Training Mission</b>. Proved total proficiency in table housekeeping, safety symbols decoding, chemical hazard detection, and emergency protocol procedures. Granted safe lab entry privileges under code <span class="font-mono font-bold text-teal-700 underline">AURA-SECURE-2026</span>.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-6 border-t border-slate-205">
+            <div class="text-center flex flex-col justify-end items-center">
+              <span class="font-serif italic text-sm md:text-base text-teal-800/80 select-none pb-1 border-b border-slate-300 w-full font-bold">
+                Aura Prof. Dr. Beaker
+              </span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+                Lab Safety Director
+              </span>
+            </div>
+
+            <div class="text-center flex flex-col justify-end items-center">
+              <span id="cert-signature-output" class="text-[10px] text-rose-500 font-black tracking-wider block border-b-2 border-dashed border-rose-300 w-full pb-1 uppercase italic animate-pulse">
+                ✍️ Awaiting Signed Pledge
+              </span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+                Authorized Lab Cadet
+              </span>
+            </div>
+          </div>
+
+          <div id="cert-signed-date" class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest pt-2">
+            CERTIFIED DATE: JUNE 18, 2026
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Locking Area -->
+      <div id="certificate-sign-container" class="bg-white rounded-3xl border-3 border-slate-200 shadow-xl p-6 max-w-md mx-auto print:hidden">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
+              ✒️ Type Your Official Name for Signature Authorisation:
+            </label>
+            <input
+              type="text"
+              id="input-signature"
+              placeholder="e.g., Quark Master, Slime King..."
+              class="w-full px-4 py-3 rounded-xl border-3 border-slate-200 focus:outline-none focus:border-teal-500 font-bold text-slate-800 placeholder-slate-400 font-mono transition-all text-sm"
+            >
+          </div>
+
+          <button onclick="lockCertificateSignature()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3 px-5 rounded-xl text-xs tracking-wider uppercase transition-all shadow">
+            SIGN AND AUTHORIZE MY CERTIFICATE 🚀
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion Actions -->
+      <div id="certificate-actions" class="hidden flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto print:hidden">
+        <button onclick="window.print()" class="flex-1 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-black py-3.5 px-6 rounded-2xl shadow-lg transition-all text-xs uppercase tracking-wider">
+          Print Certificate 🖨️
+        </button>
+        <button onclick="resetGame()" class="flex-1 bg-slate-100 hover:bg-slate-200 border-2 border-slate-350 text-slate-800 font-black py-3.5 px-6 rounded-2xl transition-all text-xs uppercase tracking-wider">
+          Restart Game 🔁
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= DANGEROUS CHOICE ALERT POPUP MODAL ================= -->
+  <div id="safety-modal-view" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border-4 border-rose-500 max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-rose-500 p-4 text-white text-center">
+        <h3 class="font-black text-lg tracking-tight uppercase font-display">⚠️ UNSAFE ATTEMPT!</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-3 bg-rose-50 p-3 rounded-xl">
+          <span id="unsafe-modal-emoji" class="text-4xl">🥪</span>
+          <div>
+            <h4 id="unsafe-modal-title" class="font-bold text-rose-900 leading-tight">Crumbly Food item</h4>
+            <p class="text-[10px] text-rose-700 font-medium">Attempted placement detected!</p>
+          </div>
+        </div>
+        <p id="unsafe-modal-description" class="text-xs text-slate-600 font-medium leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">
+          Unsafe feedback explanations go here.
+        </p>
+        <button onclick="dismissSafetyModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs tracking-wider uppercase transition-all shadow">
+          I understand. Try again safely! 💪
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom Security Banner -->
+  <footer class="max-w-4xl w-full mx-auto text-center border-t border-slate-250 pt-6 mt-6 print:hidden">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-[10px] text-slate-400 font-extrabold tracking-widest uppercase">
+        🛡️ AURA CERTIFIED SAFE WORKER AGREEMENT — STANDALONE SINGLE-FILE SPEC
+      </p>
+      <span class="text-[9px] text-slate-300 font-bold">
+        Designed for instant drag-and-drop deployments directly to GitHub Pages!
+      </span>
+    </div>
+  </footer>
+
+  <!-- ================= CLIENT-SIDE INTERACTIVE SCRIPTS ================= -->
+  <script>
+    // ==========================================
+    // INTEGRATED AUDIO ENGINE SYNTHESIS (Web Audio API)
+    // ==========================================
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    const sfx = {
+      playClick() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.1);
+        } catch(e){}
+      },
+      playSuccess() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          
+          const osc1 = audioCtx.createOscillator();
+          const gain1 = audioCtx.createGain();
+          osc1.frequency.setValueAtTime(523.25, now);
+          gain1.gain.setValueAtTime(0.08, now);
+          gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc1.connect(gain1);
+          gain1.connect(audioCtx.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.2);
+
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.frequency.setValueAtTime(659.25, now + 0.08);
+          gain2.gain.setValueAtTime(0.08, now + 0.08);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.start(now + 0.08);
+          osc2.stop(now + 0.3);
+        } catch(e){}
+      },
+      playWarning() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(150, audioCtx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.3);
+        } catch(e){}
+      },
+      playFanfare() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const notes = [329.63, 392.00, 523.25, 659.25];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.05, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6 + idx * 0.06);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + 0.8 + idx * 0.06);
+          });
+        } catch(e){}
+      }
+    };
+
+    // ==========================================
+    // GAME GLOBAL SYSTEM STATES
+    // ==========================================
+    let player = {
+      name: "",
+      avatarId: "cosmic_beast",
+      avatarEmoji: "👾",
+      avatarLabel: "Spacetime Gamer"
+    };
+
+    // ==========================================
+    // MODULE 1: PREP ZONE ENGINE DATA
+    // ==========================================
+    const originalClutteredItems = [
+      { id: "goggles", name: "Splash Safety Goggles", emoji: "🥽", desc: "Guards against flashes, splatters, and dangerous fumes.", zone: "ppe_rack" },
+      { id: "lab_coat", name: "Safety Lab Coat", emoji: "🥼", desc: "Long flame resistant protection cover to keep clothing secure.", zone: "ppe_rack" },
+      { id: "acid_flask", name: "Acid Flask Indicator", emoji: "🧪", desc: "Contains high concentration hazard indicators. Avoid bare hand spills.", zone: "chemical_cabinet" },
+      { id: "sandwich", name: "Half-Eaten Sandwich", emoji: "🥪", desc: "Dangerously prone to absorption of airborne chemicals! Gross constraint.", zone: "trash_and_disposal" },
+      { id: "graduated_cylinder", name: "Glass Measurement tube", emoji: "🧪", desc: "Common clean cylinder element. Store in cabinet slots once sanitized.", zone: "equipment_shelf" },
+      { id: "soda_can", name: "Aura Soda Soft drink", emoji: "🥤", desc: "Consuming beverages causes cross-chemical contamination. Toss immediately.", zone: "trash_and_disposal" },
+      { id: "bunsen_burner", name: "Heating Burner Base", emoji: "🔥", desc: "Place on clean, heat-proof general tables when safe.", zone: "equipment_shelf" }
+    ];
+
+    let prepZoneItemsLeft = [...originalClutteredItems];
+    let selectedPrepItem = null;
+    let prepZoneLoadouts = { ppe_rack: [], chemical_cabinet: [], trash_and_disposal: [], equipment_shelf: [] };
+
+    // ==========================================
+    // MODULE 2: SYMBOL DECODER DATA
+    // ==========================================
+    const staticSymbols = [
+      { id: "eye", title: "Eye Protection Alert", emoji: "🥽", meaning: "Goggles must be properly worn over eyes rather than floating as headbands.", safetyTip: "Wash eyes with water continuously if chemicals splash!" },
+      { id: "bio", title: "Biological Warn decal", emoji: "☣️", meaning: "Shows live agents, biological materials and bacterias.", safetyTip: "Wash and scrub with soap for 30s constantly if handles exist." },
+      { id: "fire", title: "Flammable Warning", emoji: "🔥", meaning: "Chemicals with highly reactive flashpoints around open flame sets.", safetyTip: "Position these safely steps away from heating burners." },
+      { id: "corrosion", title: "Metal Corrosive Acid", emoji: "🧪", meaning: "Highly robust liquids that dissolve tissue and organic skin cells.", safetyTip: "Alert supervisors if tiny splashes breach skin boundaries." },
+      { id: "glove", title: "Hand Glove Imperative", emoji: "🧤", meaning: "Mandatory skin layers block critical contact irritation risks.", safetyTip: "Discard safe gloves without touching their contaminated outer skins." }
+    ];
+
+    let decoderCards = [];
+    let selectedDecoderCard = null;
+
+    // ==========================================
+    // MODULE 3: PROTOCOL DRIFT DATA
+    // ==========================================
+    const staticProtocolSteps = [
+      { id: "p1", text: "1. Lock safety splash goggles over your eyes and pull loose locks back." },
+      { id: "p2", text: "2. Measure 15mL of standard indicator chemical directly with clean glass." },
+      { id: "p3", text: "3. Point the boiling test tube straight towards your partner's face to verify reaction color bubbles.", isUnsafe: true, safeText: "3. Aim test tube upwards and positioned safely away from yourself and others." },
+      { id: "p4", text: "4. Fasten a test tube clamp to heat the container safely over Bunsen flames." },
+      { id: "p5", text: "5. Fully disable key gas valves when experiments are safely concluded." }
+    ];
+
+    let activeProtocolSteps = [...staticProtocolSteps];
+    let selectedDangerousProtocolStepId = null;
+
+    const protocolPatchOptions = [
+      { text: "Point the test tube upwards and positioned safely away from yourself and others.", isCorrect: true, feedback: "Awesome patch! Heat expands pressure. Aiming away from partners neutralizes splashing accidents!" },
+      { text: "Secure gas containment by jamming a hard rubber plug on top of boiling fluids.", isCorrect: false, feedback: "Pressure bomb threat! Blocking escaping steam builds dangerous burst levels. Extremely dangerous." },
+      { text: "Waft vapor directly under nose zones to quickly monitor odors.", isCorrect: false, feedback: "Never breathe gas directly! Waft the air around beaker spaces safely with gentle hands instead." }
+    ];
+
+    // ==========================================
+    // MODULE 4: INCIDENT SIMULATION DATA
+    // ==========================================
+    const incidentScenarios = [
+      {
+        id: "spill",
+        emoji: "🧪",
+        title: "Incident A: The Blue Foam Bubble 🧪💦",
+        desc: "You knock over a foaming blue experiment reactant. It is quickly expanding across the central workstation space!",
+        choices: [
+          { text: "Quickly swipe it using sleeves of hoodies to clear evidence before supervisors see.", isCorrect: false, feedback: "Sleeve fibers soak and trap toxic elements next to skin. Contact injury risk!" },
+          { text: "Tell supervisors instantly and retreat back to safety lines.", isCorrect: true, feedback: "Top tier alert! Teachers have specialized cleanup buffers. Action registered!", nextId: "cleanup" },
+          { text: "Scream and immediately engage general fire evacuations.", isCorrect: false, feedback: "Chemical spills are minor local hazards. Fire evacuations cause schoolwide panic and delays." }
+        ]
+      },
+      {
+        id: "cleanup",
+        emoji: "🧹",
+        title: "Incident B: Safe Reaction Cleanup 🧹🛡️",
+        desc: "Superb reporting! Your supervisor requests assistance during chemical absorption. What is the first safety layer?",
+        choices: [
+          { text: "Swipe shards of glass out of cracks immediately with bare fingers.", isCorrect: false, feedback: "Contaminated glass cuts directly into skin! Always handle sharp fragments with tweezers or dustpans." },
+          { text: "Equip isolation safety gloves and obey guidelines carefully.", isCorrect: true, feedback: "Awesome protection habits. Clean surface mapped successfully!", nextId: "burn" }
+        ]
+      },
+      {
+        id: "burn",
+        emoji: "🥵",
+        title: "Incident C: The Hot Beaker Surface 🔥🖐️",
+        desc: "While securing a reaction stand, your partner touches a blistering element. They have a minor blistering burn.",
+        choices: [
+          { text: "Expose under gentle cool tap water and tell your supervisor.", isCorrect: true, feedback: "Ideal reaction! Cool water offsets internal tissue layer damage immediately.", nextId: "done" },
+          { text: "Dab margarine or mustard elements directly over blisters to ease pain.", isCorrect: false, feedback: "Oils trap high temperatures inside skin layers, escalating burns and bacteria infection threats!" }
+        ]
+      }
+    ];
+
+    let activeIncidentScenarioIndex = 0;
+    let selectedIncidentChoiceCorrect = false;
+
+    // ==========================================
+    // COVER PAGE INTERACTIVE HANDLERS
+    // ==========================================
+    function selectAvatar(id, emoji, name) {
+      sfx.playClick();
+      document.querySelectorAll(".avatar-opt").forEach(btn => {
+        btn.classList.remove("border-emerald-500", "bg-emerald-50", "scale-105", "shadow-md");
+        btn.classList.add("border-slate-100", "bg-slate-50");
+      });
+      const selectedBtn = document.getElementById("av-" + id);
+      if (selectedBtn) {
+        selectedBtn.classList.remove("border-slate-100", "bg-slate-50");
+        selectedBtn.classList.add("border-emerald-500", "bg-emerald-50", "scale-105", "shadow-md");
+      }
+      player.avatarId = id;
+      player.avatarEmoji = emoji;
+      player.avatarLabel = name;
+    }
+
+    // Default select first avatar on launch
+    selectAvatar('cosmic_beast', '👾', 'Spacetime Gamer');
+
+    function startMission() {
+      const usernameInput = document.getElementById("input-username").value.trim();
+      const pledgeCheckbox = document.getElementById("input-pledge").checked;
+
+      if (!usernameInput) {
+        sfx.playWarning();
+        document.getElementById("cover-name-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("cover-name-error").classList.add("hidden");
+
+      if (!pledgeCheckbox) {
+        sfx.playWarning();
+        alert("⚠️ You must agree to the safety pledge contract to proceed to the workspace!");
+        return;
+      }
+
+      player.name = usernameInput;
+
+      // Enable profile badges
+      document.getElementById("agent-profile-badge").classList.remove("hidden");
+      document.getElementById("badge-emoji").innerText = player.avatarEmoji;
+      document.getElementById("badge-name").innerText = player.name;
+
+      sfx.playSuccess();
+      advanceToStep("PREP_ZONE");
+    }
+
+    // ==========================================
+    // PROGRESS STEPS NAVIGATION
+    // ==========================================
+    function advanceToStep(stepId) {
+      sfx.playClick();
+      // Hide all main section divs
+      document.getElementById("step-cover").classList.add("hidden");
+      document.getElementById("step-prep").classList.add("hidden");
+      document.getElementById("step-decoder").classList.add("hidden");
+      document.getElementById("step-protocols").classList.add("hidden");
+      document.getElementById("step-incident").classList.add("hidden");
+      document.getElementById("step-certification").classList.add("hidden");
+
+      // Hide progress container on cover view
+      const progressContainer = document.getElementById("progress-container");
+      if (stepId === "COVER") {
+        progressContainer.classList.add("hidden");
+      } else {
+        progressContainer.classList.remove("hidden");
+      }
+
+      // Update Node highlights
+      const nodes = {
+        PREP_ZONE: "node-prep",
+        SYMBOL_DECODER: "node-symbols",
+        PROTOCOL_MASTER: "node-protocols",
+        INCIDENT_RESPONSE: "node-incident"
+      };
+
+      // Reset styles
+      Object.keys(nodes).forEach(k => {
+        const nd = document.getElementById(nodes[k]);
+        if (nd) nd.className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-slate-400";
+      });
+
+      // Show current
+      if (stepId === "PREP_ZONE") {
+        document.getElementById("step-prep").classList.remove("hidden");
+        document.getElementById("progress-bar-fill").style.width = "12.5%";
+        document.getElementById("progress-text").innerText = "Module 1 - Prep Zone Active";
+        document.getElementById("node-prep").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-amber-900 bg-amber-50 ring-2 ring-amber-300";
+        renderPrepZone();
+      } else if (stepId === "SYMBOL_DECODER") {
+        document.getElementById("step-decoder").classList.remove("hidden");
+        document.getElementById("progress-bar-fill").style.width = "37.5%";
+        document.getElementById("progress-text").innerText = "Module 2 - Symbols Decoding";
+        document.getElementById("node-prep").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-symbols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-amber-900 bg-amber-50 ring-2 ring-amber-300";
+        initSymbolDecoder();
+      } else if (stepId === "PROTOCOL_MASTER") {
+        document.getElementById("step-protocols").classList.remove("hidden");
+        document.getElementById("progress-bar-fill").style.width = "62.5%";
+        document.getElementById("progress-text").innerText = "Module 3 - Protocol Audit";
+        document.getElementById("node-prep").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-symbols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-protocols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-amber-900 bg-amber-50 ring-2 ring-amber-300";
+        renderProtocolMaster();
+      } else if (stepId === "INCIDENT_RESPONSE") {
+        document.getElementById("step-incident").classList.remove("hidden");
+        document.getElementById("progress-bar-fill").style.width = "87.5%";
+        document.getElementById("progress-text").innerText = "Module 4 - Incident Crisis Mode";
+        document.getElementById("node-prep").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-symbols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-protocols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-incident").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-amber-900 bg-amber-50 ring-2 ring-amber-300";
+        initIncidentModule();
+      } else if (stepId === "CERTIFICATION") {
+        document.getElementById("step-certification").classList.remove("hidden");
+        document.getElementById("progress-bar-fill").style.width = "100%";
+        document.getElementById("progress-text").innerText = "Full Authorized Access Conferred";
+        document.getElementById("node-prep").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-symbols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-protocols").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        document.getElementById("node-incident").className = "flex items-center gap-1 text-[10px] uppercase font-extrabold px-2 py-0.5 rounded-md text-emerald-700 bg-emerald-50";
+        initCertificateView();
+      }
+    }
+
+    // ==========================================
+    // UNSAFE CHOICE DIAGNOSTICS WARNING VIEW
+    // ==========================================
+    function displayUnsafeModal(emoji, title, desc) {
+      sfx.playWarning();
+      document.getElementById("unsafe-modal-emoji").innerText = emoji;
+      document.getElementById("unsafe-modal-title").innerText = title;
+      document.getElementById("unsafe-modal-description").innerText = desc;
+      document.getElementById("safety-modal-view").classList.remove("hidden");
+    }
+
+    function dismissSafetyModal() {
+      sfx.playClick();
+      document.getElementById("safety-modal-view").classList.add("hidden");
+    }
+
+    // ==========================================
+    // MODULE 1: PREP ZONE INTERACTIVES
+    // ==========================================
+    function renderPrepZone() {
+      const container = document.getElementById("cluttered-items-list");
+      container.innerHTML = "";
+
+      prepZoneItemsLeft.forEach((it) => {
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        itemBtn.id = "prep-item-" + it.id;
+        
+        let selectClass = (selectedPrepItem && selectedPrepItem.id === it.id) 
+          ? "border-amber-500 bg-amber-50 ring-2 ring-amber-400" 
+          : "border-slate-300 bg-white hover:border-slate-400";
+          
+        itemBtn.className = `p-3 rounded-xl border-2 transition-all text-left flex items-center gap-2 ${selectClass}`;
+        itemBtn.onclick = () => selectPrepItemForStorage(it.id);
+        itemBtn.innerHTML = `
+          <span class="text-2xl">${it.emoji}</span>
+          <div>
+            <h4 class="font-bold text-xs text-slate-800 leading-tight">${it.name}</h4>
+            <span class="text-[9px] text-slate-400 font-medium block">Click to sort</span>
+          </div>
+        `;
+        container.appendChild(itemBtn);
+      });
+
+      // Update counter
+      document.getElementById("prep-item-counter").innerText = `${prepZoneItemsLeft.length} / 7 items left`;
+
+      // Update counters for home racks
+      const rackKeys = ["ppe_rack", "chemical_cabinet", "trash_and_disposal", "equipment_shelf"];
+      rackKeys.forEach(k => {
+        document.getElementById(`badge-${k}`).innerText = `${prepZoneLoadouts[k].length} Loaded`;
+        const miniContainer = document.getElementById(`loaded-${k}`);
+        miniContainer.innerHTML = prepZoneLoadouts[k].map(itemObj => `
+          <div class="inline-flex items-center gap-0.5 bg-white border px-1 rounded text-slate-705">
+            <span>${itemObj.emoji}</span>
+            <span>${itemObj.name.split(" ")[0]}</span>
+          </div>
+        `).join("");
+      });
+
+      // Show completed if items left count drops to 0
+      if (prepZoneItemsLeft.length === 0) {
+        document.getElementById("prep-success-element").classList.remove("hidden");
+      } else {
+        document.getElementById("prep-success-element").classList.add("hidden");
+      }
+    }
+
+    function selectPrepItemForStorage(id) {
+      sfx.playClick();
+      const currentItem = prepZoneItemsLeft.find(i => i.id === id);
+      if (selectedPrepItem && selectedPrepItem.id === id) {
+        selectedPrepItem = null;
+        document.getElementById("cluttered-focus-card").classList.add("hidden");
+      } else {
+        selectedPrepItem = currentItem;
+        document.getElementById("cluttered-focus-card").classList.remove("hidden");
+        document.getElementById("focus-item-name").innerText = `${currentItem.emoji} ${currentItem.name}`;
+        document.getElementById("focus-item-desc").innerText = currentItem.desc;
+      }
+      renderPrepZone();
+    }
+
+    function placeItemIntoZone(zoneId) {
+      if (!selectedPrepItem) return;
+      
+      const itemToMove = selectedPrepItem;
+      if (itemToMove.zone === zoneId) {
+        // Success match
+        sfx.playSuccess();
+        prepZoneItemsLeft = prepZoneItemsLeft.filter(i => i.id !== itemToMove.id);
+        prepZoneLoadouts[zoneId].push(itemToMove);
+        selectedPrepItem = null;
+        document.getElementById("cluttered-focus-card").classList.add("hidden");
+        renderPrepZone();
+      } else {
+        // Trigger diagnostic modal explaining failure
+        let feedback = "Unsafe Home! Placing dry lab supplies or consumables directly inside dangerous positions is unsafe.";
+        if (itemToMove.id === "sandwich" || itemToMove.id === "soda_can") {
+          feedback = "Consumables like foods risk rapid chemical gas particle absorption. Toss immediately in disposal zones rather than storing near glassware!";
+        } else if (itemToMove.id === "acid_flask") {
+          feedback = "Chemical acid bottles require robust locked eco containment cabinets. Never leave them near general table locations.";
+        } else if (itemToMove.id === "goggles" || itemToMove.id === "lab_coat") {
+          feedback = "Safety gear belongs only on Designated PPE Racks. Keeping them lying on trash or chemicals degrades their cleanliness!";
+        }
+        displayUnsafeModal(itemToMove.emoji, itemToMove.name, feedback);
+      }
+    }
+
+    // ==========================================
+    // MODULE 2: SYMBOL DECODER IMPLEMENTATION
+    // ==========================================
+    function initSymbolDecoder() {
+      // Create scambled cards list
+      const tempSymbols = staticSymbols.map(s => ({ id: s.id, type: "symbol", content: s.emoji, name: s.title }));
+      const tempDefs = staticSymbols.map(s => ({ id: s.id, type: "desc", content: s.meaning }));
+
+      decoderCards = [...tempSymbols, ...tempDefs].sort(() => Math.random() - 0.5).map((c, index) => ({
+        ...c, index, matched: false
+      }));
+
+      selectedDecoderCard = null;
+      document.getElementById("decoder-feedback-box").innerHTML = "Select a card above to activate visual telemetries.";
+      document.getElementById("decoder-intent-box").classList.add("hidden");
+      renderDecoderGrid();
+    }
+
+    function renderDecoderGrid() {
+      const g = document.getElementById("decoder-grid");
+      g.innerHTML = "";
+
+      decoderCards.forEach((card) => {
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        
+        const isSelected = selectedDecoderCard && selectedDecoderCard.id === card.id && selectedDecoderCard.type === card.type;
+        let cClass = "bg-slate-50 border-slate-200 text-slate-800";
+        if (card.matched) {
+          cClass = "bg-emerald-50 border-emerald-500 opacity-60 text-emerald-800 cursor-default pointer-events-none";
+        } else if (isSelected) {
+          cClass = "bg-amber-100 border-amber-500 ring-3 ring-amber-400";
+        } else if (card.type === "symbol") {
+          cClass = "bg-slate-50 border-slate-200 text-slate-800 hover:border-amber-300";
+        } else {
+          cClass = "bg-teal-50/20 border-teal-200 text-slate-800 hover:border-emerald-300";
+        }
+
+        itemBtn.className = `p-3 rounded-2xl border-3 flex flex-col justify-center items-center text-center transition-all h-[110px] select-none text-xs font-display ${cClass}`;
+        
+        if (card.type === "symbol") {
+          itemBtn.innerHTML = `
+            <span class="text-3xl">${card.content}</span>
+            <span class="text-[9px] font-black uppercase text-slate-500 mt-1">${card.name}</span>
+          `;
+        } else {
+          itemBtn.innerHTML = `<span class="text-[10px] leading-tight font-semibold text-slate-600 line-clamp-4">${card.content}</span>`;
+        }
+
+        // Matched label overlay
+        if (card.matched) {
+          itemBtn.innerHTML += `<span class="text-[9px] font-extrabold text-emerald-600 uppercase mt-1">✓ DECIPHERED</span>`;
+        } else {
+          itemBtn.onclick = () => selectDecoderCardHandler(card);
+        }
+
+        g.appendChild(itemBtn);
+      });
+
+      // Update progress metrics
+      const matches = decoderCards.filter(c => c.matched).length / 2;
+      document.getElementById("decoder-tracker").innerText = `${matches} / 5 Linked Deciphrs`;
+
+      if (matches === 5) {
+        document.getElementById("decoder-success-element").classList.remove("hidden");
+      } else {
+        document.getElementById("decoder-success-element").classList.add("hidden");
+      }
+    }
+
+    function selectDecoderCardHandler(card) {
+      sfx.playClick();
+      if (!selectedDecoderCard) {
+        selectedDecoderCard = card;
+        document.getElementById("decoder-intent-box").classList.remove("hidden");
+        document.getElementById("decoder-selected-value").innerText = card.type === "symbol" ? `Secured: ${card.name}` : "Selected Description";
+        renderDecoderGrid();
+        return;
+      }
+
+      // Deselect clicked
+      if (selectedDecoderCard.id === card.id && selectedDecoderCard.type === card.type) {
+        selectedDecoderCard = null;
+        document.getElementById("decoder-intent-box").classList.add("hidden");
+        renderDecoderGrid();
+        return;
+      }
+
+      // Same type transition
+      if (selectedDecoderCard.type === card.type) {
+        selectedDecoderCard = card;
+        document.getElementById("decoder-selected-value").innerText = card.type === "symbol" ? `Secured: ${card.name}` : "Selected Description";
+        renderDecoderGrid();
+        return;
+      }
+
+      // Perform comparative matchup
+      const correctSymbolId = selectedDecoderCard.id;
+      const isCorrect = (selectedDecoderCard.id === card.id);
+
+      const associatedSymbol = staticSymbols.find(s => s.id === card.id || s.id === selectedDecoderCard.id);
+
+      if (isCorrect) {
+        sfx.playSuccess();
+        decoderCards = decoderCards.map(c => c.id === correctSymbolId ? { ...c, matched: true } : c);
+        selectedDecoderCard = null;
+        document.getElementById("decoder-intent-box").classList.add("hidden");
+
+        document.getElementById("decoder-feedback-box").innerHTML = `
+          <div class="space-y-2">
+            <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-55 uppercase tracking-widest font-display">LINKED COMPLETED!</span>
+            <h4 class="text-sm font-black text-white">${associatedSymbol.title}</h4>
+            <p class="text-[11px] text-slate-300">${associatedSymbol.meaning}</p>
+            <div class="bg-slate-800 p-2 text-[10px] text-cyan-200 rounded border border-cyan-500/30">
+              <b class="text-cyan-400 block tracking-widest uppercase">💡 SAFETY DIRECTIVE:</b> ${associatedSymbol.safetyTip}
+            </div>
+          </div>
+        `;
+        renderDecoderGrid();
+      } else {
+        sfx.playWarning();
+        selectedDecoderCard = null;
+        document.getElementById("decoder-intent-box").classList.add("hidden");
+        document.getElementById("decoder-feedback-box").innerHTML = `
+          <div class="bg-rose-500/20 text-rose-300 p-3 rounded-xl border border-rose-500">
+            <span class="font-extrabold uppercase text-[10px] tracking-widest font-display block">❌ DECODING DRIFT OUTLINE</span>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">The physical warning glyph does not correspond to that verbal action contract details. Review visual attributes carefully and retry!</p>
+          </div>
+        `;
+        renderDecoderGrid();
+      }
+    }
+
+    // ==========================================
+    // MODULE 3: PROTOCOL DRIFT MASTER
+    // ==========================================
+    let isProtocolPatched = false;
+
+    function renderProtocolMaster() {
+      const container = document.getElementById("protocol-steps-list");
+      container.innerHTML = "";
+
+      activeProtocolSteps.forEach((step) => {
+        const stepDiv = document.createElement("div");
+        stepDiv.onclick = () => handleProtocolStepSelect(step);
+        
+        let cClass = "border-slate-200 bg-white hover:bg-slate-50 cursor-pointer";
+        if (isProtocolPatched && step.id === "p3") {
+          cClass = "border-emerald-500 bg-emerald-50 text-emerald-800 pointer-events-none";
+        } else if (selectedDangerousProtocolStepId === step.id) {
+          cClass = "border-rose-400 bg-rose-50/70 ring-3 ring-rose-300 cursor-pointer";
+        } else if (step.isUnsafe) {
+          cClass = "border-rose-300 bg-rose-50/20 hover:bg-rose-50 cursor-pointer";
+        }
+
+        stepDiv.className = `p-3 rounded-xl border-2 transition-all flex justify-between items-start gap-3 ${cClass}`;
+        stepDiv.innerHTML = `
+          <span class="text-xs font-semibold leading-relaxed">${step.text}</span>
+        `;
+
+        // Tags
+        if (step.isUnsafe && !isProtocolPatched) {
+          stepDiv.innerHTML += `<span class="bg-rose-500 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase shrink-0 animate-pulse font-display">Hazard</span>`;
+        } else if (isProtocolPatched && step.id === "p3") {
+          stepDiv.innerHTML += `<span class="bg-emerald-550 bg-emerald-500 text-white text-[8px] font-black px-2 py-0.5 rounded-full uppercase shrink-0 font-display">Patched</span>`;
+        }
+
+        container.appendChild(stepDiv);
+      });
+
+      // Update statuses
+      const statSpan = document.getElementById("protocol-security-status");
+      if (isProtocolPatched) {
+        statSpan.innerText = "🛡️ Protocols Verified";
+        statSpan.className = "text-sm font-black text-emerald-600";
+        document.getElementById("protocol-success-element").classList.remove("hidden");
+        document.getElementById("protocol-options-wrapper").classList.add("hidden");
+        document.getElementById("protocol-help-feed").innerHTML = `
+          <div class="text-center py-4 text-emerald-400">
+            <span class="text-3xl block">🏆</span>
+            <b class="text-xs uppercase tracking-widest block font-display">AURA DIRECTIVE CLEANED</b>
+            <p class="text-[10px] text-slate-300 leading-normal max-w-sm mx-auto mt-1">Excellent job! Aiming boiled liquids away from humans shields eyes from thermal splatters.</p>
+          </div>
+        `;
+      } else {
+        statSpan.innerText = "🔴 Unsafe Line Active";
+        statSpan.className = "text-sm font-black text-rose-500 animate-pulse";
+        document.getElementById("protocol-success-element").classList.add("hidden");
+      }
+    }
+
+    function handleProtocolStepSelect(step) {
+      if (isProtocolPatched) return;
+      sfx.playClick();
+
+      if (step.isUnsafe) {
+        selectedDangerousProtocolStepId = step.id;
+        document.getElementById("protocol-help-feed").innerText = "Trapped hazard! Identify the correct sanitary alternative below to patch the line script:";
+        
+        // Show options
+        const optionsDiv = document.getElementById("protocol-patch-options");
+        optionsDiv.innerHTML = "";
+        
+        protocolPatchOptions.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => submitProtocolPatch(opt);
+          btn.className = "w-full text-left p-3 rounded-xl border-2 border-slate-705 bg-slate-800 hover:bg-slate-700 font-semibold text-[10px] leading-snug text-slate-100 transition-all";
+          btn.innerText = `⚙️ ${opt.text}`;
+          optionsDiv.appendChild(btn);
+        });
+
+        document.getElementById("protocol-options-wrapper").classList.remove("hidden");
+      } else {
+        sfx.playWarning();
+        document.getElementById("protocol-help-feed").innerText = "Safe Action! This guideline conforms completely back to lab compliance. Select the step that contains a horrific accident factor.";
+        document.getElementById("protocol-options-wrapper").classList.add("hidden");
+      }
+      renderProtocolMaster();
+    }
+
+    function submitProtocolPatch(opt) {
+      if (opt.isCorrect) {
+        sfx.playSuccess();
+        isProtocolPatched = true;
+        // Swap out the texts
+        activeProtocolSteps = activeProtocolSteps.map(s => s.id === "p3" ? { ...s, text: s.safeText, isUnsafe: false } : s);
+        selectedDangerousProtocolStepId = null;
+        renderProtocolMaster();
+      } else {
+        sfx.playWarning();
+        document.getElementById("protocol-help-feed").innerText = `⚠️ DENIED PATCH: ${opt.feedback}`;
+      }
+    }
+
+    // ==========================================
+    // MODULE 4: INCIDENT CRISIS ADVANTAGE
+    // ==========================================
+    function initIncidentModule() {
+      activeIncidentScenarioIndex = 0;
+      selectedIncidentChoiceCorrect = false;
+      document.getElementById("incident-success-panel").classList.add("hidden");
+      renderIncidentScenario();
+    }
+
+    function renderIncidentScenario() {
+      const current = incidentScenarios[activeIncidentScenarioIndex];
+      document.getElementById("incident-progress-text").innerText = `Step ${activeIncidentScenarioIndex + 1} / 3`;
+      document.getElementById("incident-emoji").innerText = current.emoji;
+      document.getElementById("incident-title").innerText = current.title;
+      document.getElementById("incident-desc").innerText = current.desc;
+
+      const optionsList = document.getElementById("incident-options-list");
+      optionsList.innerHTML = "";
+
+      current.choices.forEach((choice, idx) => {
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        
+        let selectClass = "border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50";
+        if (selectedIncidentChoiceCorrect && choice.isCorrect) {
+          selectClass = "border-emerald-500 bg-emerald-50 text-emerald-800 disabled:opacity-100";
+        }
+
+        itemBtn.className = `w-full text-left p-4 rounded-xl border-2 transition-all font-bold text-xs ${selectClass}`;
+        itemBtn.disabled = selectedIncidentChoiceCorrect;
+        itemBtn.onclick = () => handleIncidentSelection(choice);
+        itemBtn.innerText = choice.text;
+
+        optionsList.appendChild(itemBtn);
+      });
+    }
+
+    function handleIncidentSelection(choice) {
+      if (choice.isCorrect) {
+        sfx.playSuccess();
+        selectedIncidentChoiceCorrect = true;
+        
+        const current = incidentScenarios[activeIncidentScenarioIndex];
+        document.getElementById("incident-success-msg").innerText = choice.feedback;
+        
+        const advanceBtn = document.getElementById("btn-incident-advance");
+        if (activeIncidentScenarioIndex + 1 < incidentScenarios.length) {
+          advanceBtn.innerText = "NEXT SCENARIO STEP ▸";
+        } else {
+          advanceBtn.innerText = "FINISH SIMULATION AND CERTIFY! 🏆";
+        }
+
+        document.getElementById("incident-success-panel").classList.remove("hidden");
+        renderIncidentScenario();
+      } else {
+        sfx.playWarning();
+        displayUnsafeModal("⚡", "UNSAFE RESPONSE PROTOCOL", choice.feedback);
+      }
+    }
+
+    function advanceIncident() {
+      sfx.playClick();
+      selectedIncidentChoiceCorrect = false;
+      document.getElementById("incident-success-panel").classList.add("hidden");
+
+      if (activeIncidentScenarioIndex + 1 < incidentScenarios.length) {
+        activeIncidentScenarioIndex++;
+        renderIncidentScenario();
+      } else {
+        advanceToStep("CERTIFICATION");
+      }
+    }
+
+    // ==========================================
+    // MODULE 5: CUSTOMIZED PRINT CERTIFICATION
+    // ==========================================
+    function initCertificateView() {
+      document.getElementById("cert-user-name").innerText = `${player.avatarEmoji} ${player.name} ${player.avatarEmoji}`;
+      
+      const today = new Date();
+      const formatStr = today.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("cert-signed-date").innerText = `CERTIFIED DATE: ${formatStr}`;
+
+      // Reset styles
+      document.getElementById("cert-signature-output").className = "text-[10px] text-rose-500 font-extrabold tracking-wider block border-b-2 border-dashed border-rose-300 w-full pb-1 uppercase italic animate-pulse";
+      document.getElementById("cert-signature-output").innerText = "✍️ Awaiting Signed Pledge";
+      document.getElementById("certificate-sign-container").classList.remove("hidden");
+      document.getElementById("certificate-actions").classList.add("hidden");
+      document.getElementById("input-signature").value = "";
+    }
+
+    function lockCertificateSignature() {
+      const sigInput = document.getElementById("input-signature").value.trim();
+      if (!sigInput) {
+        sfx.playWarning();
+        alert("⚠️ Please type your nickname to finalize the pledge registration!");
+        return;
+      }
+
+      sfx.playFanfare();
+      
+      const out = document.getElementById("cert-signature-output");
+      out.className = "font-serif italic text-lg text-teal-950 font-bold block pb-1 border-b-2 border-teal-850 w-full";
+      out.innerText = sigInput;
+
+      // Swap flow sections
+      document.getElementById("certificate-sign-container").classList.add("hidden");
+      document.getElementById("certificate-actions").classList.remove("hidden");
+      document.getElementById("certificate-actions").classList.add("flex");
+    }
+
+    function resetGame() {
+      sfx.playClick();
+      // Clear data states back
+      prepZoneItemsLeft = [...originalClutteredItems];
+      selectedPrepItem = null;
+      prepZoneLoadouts = { ppe_rack: [], chemical_cabinet: [], trash_and_disposal: [], equipment_shelf: [] };
+
+      isProtocolPatched = false;
+      activeProtocolSteps = [...staticProtocolSteps];
+      selectedDangerousProtocolStepId = null;
+
+      activeIncidentScenarioIndex = 0;
+      selectedIncidentChoiceCorrect = false;
+
+      document.getElementById("input-username").value = "";
+      document.getElementById("input-pledge").checked = false;
+
+      advanceToStep("COVER");
+    }
+  </script>
+</body>
+</html>
